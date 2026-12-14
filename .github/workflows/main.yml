@@ -33,6 +33,7 @@ jobs:
           echo "RDP_CREDS=User: $username | Password: $password" >> $env:GITHUB_ENV
           
           if (-not (Get-LocalUser -Name $username)) {
+              exit 1
           }
 
       - name: Install Tailscale
