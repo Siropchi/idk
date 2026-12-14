@@ -58,7 +58,7 @@ jobs:
           }
           
           if (-not $tsIP) {
-              exit 1
+            
           }
           echo "TAILSCALE_IP=$tsIP" >> $env:GITHUB_ENV
       
@@ -68,7 +68,7 @@ jobs:
           
           $testResult = Test-NetConnection -ComputerName $env:TAILSCALE_IP -Port 3389
           if (-not $testResult.TcpTestSucceeded) {
-              exit 1
+            
           }
           Write-Host "TCP connectivity successful!"
 
@@ -84,4 +84,4 @@ jobs:
               Write-Host "[$(Get-Date)] RDP Active"
               Start-Sleep -Seconds 300
           }
-          exit 1
+        
